@@ -2,7 +2,7 @@
 
 GitHub: laczioliver-debug
 
-My part: one sentence: 
+My part: 
 
 My tables: 
 
