@@ -1,0 +1,12 @@
+[
+    {"license-plate": "ABC123", "make": "MAN", "model": "TGX"},
+    {"license-plate": "XYZ789", "make": "Volvo", "model": "FH16"},
+    {"license-plate": "LMN456", "make": "Scania", "model": "R500"},
+    {"license-plate": "OPQ789", "make": "Iveco", "model": "Daily"},
+    {"license-plate": "DEF456", "make": "Mercedes-Benz", "model": "Actros"},
+    {"license-plate": "GHI789", "make": "DAF", "model": "XF"},
+    {"license-plate": "JKL012", "make": "Renault", "model": "T"},
+    {"license-plate": "MNO345", "make": "Isuzu", "model": "N-Series"},
+    {"license-plate": "PQR678", "make": "Hino", "model": "500 Series"},
+    {"license-plate": "STU901", "make": "Fuso", "model": "Canter"}
+]
