@@ -3,45 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Árlista</title> <!-- CHANGE 1: the name of your screen -->
+  <title>Kamionok</title> <!-- CHANGE 1: the name of your screen -->
 </head>
 <body>
-  <h1>Árlista</h1> <!-- CHANGE 1: here too -->
+  <h1>Kamionok</h1> <!-- CHANGE 1: here too -->
 
   <table>
     <thead>
       <tr> <!-- CHANGE 3: one th per column you show -->
-        <th>Szolgáltatás</th>
-        <th>Ár</th>
-        <th>Időtartam</th>
+        <th>Rendszám</th>
+        <th>Márka</th>
+        <th>Modell</th>
       </tr>
     </thead>
     <tbody id="rows"></tbody>
   </table>
 
   <script>
-    const address = "../data/szolgaltatas.json"; // CHANGE 2: your file
-
+    const address = "../data/trucks.json"; // CHANGE 2: your file
+    
     async function load() {
-      const response = await fetch(address);
-      const list = await response.json();
-      const tbody = document.getElementById("rows");
+        const response = await fetch(address);
+        const list = await response.json();
+        const tbody = document.getElementById("rows");
 
       for (let i = 0; i < list.length; i++) {
         const row = document.createElement("tr");
 
         // CHANGE 4: one block per column, with your keys (nev, ar, perc...)
-        const cell1 = document.createElement("td");
-        cell1.textContent = list[i].nev;
-        row.appendChild(cell1);
+        const rendszam = document.createElement("td");
+        rendszam.textContent = list[i]["license-plate"];
+        row.appendChild(rendszam);
 
-        const cell2 = document.createElement("td");
-        cell2.textContent = list[i].ar + " Ft";
-        row.appendChild(cell2);
+        const marka = document.createElement("td");
+        marka.textContent = list[i].make;
+        row.appendChild(marka);
 
-        const cell3 = document.createElement("td");
-        cell3.textContent = list[i].perc + " perc";
-        row.appendChild(cell3);
+        const model = document.createElement("td");
+        model.textContent = list[i].model;
+        row.appendChild(model);
 
         tbody.appendChild(row);
       }
@@ -49,5 +49,6 @@
 
     load();
   </script>
+  
 </body>
     </html>
