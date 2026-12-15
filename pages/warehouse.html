@@ -7,12 +7,19 @@
 </head>
 <body>
     <h1>Warehouse</h1>
+    <nav id="warehouse-nav">
+        <ul>
+            <li>ABC123</li>
+            <li>XYZ789</li>
+            <li>DEF456</li>
+        </ul>
+    </nav>
     <section>
-        <h2>Shelves</h2>
         <table>
             <tbody id="shelves-table-body"></tbody>
         </table>
     </section>
+    <div id="shelf-details"></div>
     <script>
         const address = "../data/shelves.json";
 
@@ -37,9 +44,40 @@
                 shelf.textContent = item.shelf;
                 row.appendChild(shelf);
             }
-        }
 
+            document.querySelectorAll("td").forEach(td => {
+                td.addEventListener("click", () => {
+                    const shelfProducts = list.find(item => item.shelf === td.textContent).products;
+                    const shelfQuantity = list.find(item => item.shelf === td.textContent).quantity;
+                    const shelfDetails = document.getElementById("shelf-details");
+                    shelfDetails.innerHTML = `
+                    <h2>${td.textContent} Shelf Details</h2>
+                    <p>Product: ${shelfProducts}</p>
+                    <p>Quantity: ${shelfQuantity}</p>
+                    `;
+
+                });
+            });
+
+
+           
+        }
         load();
+
+        /* trucks.json file loading is not implemented yet
+
+        const address2 = "../data/trucks.json";
+        async function loadWarehouseData() {
+            const response = await fetch(address);
+            const list = await response.json();
+            const nav = document.getElementById("warehouse-nav");
+            
+        }
+        loadWarehouseData();
+        
+        */
+
+        
     </script>
 </body>
 </html>
