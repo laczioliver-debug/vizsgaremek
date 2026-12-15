@@ -10,45 +10,32 @@
     <section>
         <h2>Shelves</h2>
         <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Shelf</th>
-                    <th>Products</th>
-                    <th>Quantity</th>
-                </tr>
-            </thead>
             <tbody id="shelves-table-body"></tbody>
         </table>
     </section>
     <script>
-        const address = "/api/shelves";
+        const address = "../data/shelves.json";
 
         async function load() {
             const response = await fetch(address);
             const list = await response.json();
             const tbody = document.getElementById("shelves-table-body");
 
-            for (const item of list) {
-                const row = document.createElement("tr");
+            let currentLetter = "";
+            let row;
 
-                const id = document.createElement("td");
-                id.textContent = item.id;
-                row.appendChild(id);
+            for (const item of list) {
+                const letter = item.shelf.charAt(0);
+
+                if (letter !== currentLetter) {
+                    currentLetter = letter;
+                    row = document.createElement("tr");
+                    tbody.appendChild(row);
+                }
 
                 const shelf = document.createElement("td");
                 shelf.textContent = item.shelf;
                 row.appendChild(shelf);
-
-                const product = document.createElement("td");
-                product.textContent = item.products[0];
-                row.appendChild(product);
-
-                const quantity = document.createElement("td");
-                quantity.textContent = item.quantity;
-                row.appendChild(quantity);
-
-                tbody.appendChild(row);
             }
         }
 
