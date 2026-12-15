@@ -1,0 +1,25 @@
+{
+  "name": "vizsgaremek",
+  "version": "1.0.0",
+  "description": "Németh Botond: https://laczioliver-debug.github.io/vizsgaremek/pages/nemeth-botond.html\r Laczi Olivér: https://laczioliver-debug.github.io/vizsgaremek/pages/laczioliver.html\r Vései Bence: https://laczioliver-debug.github.io/vizsgaremek/pages/vesei.html",
+  "main": "index.js",
+  "scripts": {
+    "start": "node data/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laczioliver-debug/vizsgaremek.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/laczioliver-debug/vizsgaremek/issues"
+  },
+  "homepage": "https://github.com/laczioliver-debug/vizsgaremek#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

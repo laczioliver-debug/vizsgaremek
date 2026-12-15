@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse</title>
+</head>
+<body>
+    <h1>Warehouse</h1>
+    <section>
+        <h2>Shelves</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Shelf</th>
+                    <th>Products</th>
+                    <th>Quantity</th>
+                </tr>
+            </thead>
+            <tbody id="shelves-table-body"></tbody>
+        </table>
+    </section>
+    <script>
+        const address = "/api/shelves";
+
+        async function load() {
+            const response = await fetch(address);
+            const list = await response.json();
+            const tbody = document.getElementById("shelves-table-body");
+
+            for (const item of list) {
+                const row = document.createElement("tr");
+
+                const id = document.createElement("td");
+                id.textContent = item.id;
+                row.appendChild(id);
+
+                const shelf = document.createElement("td");
+                shelf.textContent = item.shelf;
+                row.appendChild(shelf);
+
+                const product = document.createElement("td");
+                product.textContent = item.products[0];
+                row.appendChild(product);
+
+                const quantity = document.createElement("td");
+                quantity.textContent = item.quantity;
+                row.appendChild(quantity);
+
+                tbody.appendChild(row);
+            }
+        }
+
+        load();
+    </script>
+</body>
+</html>
