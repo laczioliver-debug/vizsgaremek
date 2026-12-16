@@ -8,7 +8,7 @@ app.use(express.static(__dirname + "/public"));
 // The list for our screen. For now it comes from the JSON file.
 // Later this line will ask the database instead.
 app.get("/api/shelves", (req, res) => {
-  res.sendFile(__dirname + "/data/shelves.json");
+  res.sendFile(__dirname + "/api/shelves.json");
 });
 
 app.listen(3000, () => {
