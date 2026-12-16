@@ -4,7 +4,7 @@
   "description": "Németh Botond: https://laczioliver-debug.github.io/vizsgaremek/pages/nemeth-botond.html\r Laczi Olivér: https://laczioliver-debug.github.io/vizsgaremek/pages/laczioliver.html\r Vései Bence: https://laczioliver-debug.github.io/vizsgaremek/pages/vesei.html",
   "main": "index.js",
   "scripts": {
-    "start": "node data/server.js",
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
