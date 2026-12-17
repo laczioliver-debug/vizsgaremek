@@ -8,10 +8,7 @@
 <body>
     <h1>Warehouse</h1>
     <nav id="warehouse-nav">
-        <ul>
-            <li>ABC123</li>
-            <li>XYZ789</li>
-            <li>DEF456</li>
+        <ul id="warehouse-list">
         </ul>
     </nav>
     <section>
@@ -73,17 +70,24 @@
             const list = await response.json();
             const tbody = document.getElementById("shelves-table-body");
             const nav = document.getElementById("warehouse-nav");
+            const ul = document.getElementById("warehouse-list");
+            for (const item of list) {
+                const li = document.createElement("li");
+                li.textContent = item.licenseplate;
+                ul.appendChild(li);
+            }
 
-            document.querySelectorAll("li").forEach(li => {
+
+            document.querySelectorAll("#warehouse-list li").forEach(li => {
                 li.addEventListener("click", () => {
                     const trucksData = list.find(item => item.licenseplate === li.textContent);
                     const shelfDetails = document.getElementById("shelf-details");
                     shelfDetails.innerHTML = `
                     <h2>${li.textContent} Truck Details</h2>
                     <p> ${trucksData.make} ${trucksData.model}</p>
-                    
-                    `;
+                    `;  
                 });
+                
             });
             
         }
