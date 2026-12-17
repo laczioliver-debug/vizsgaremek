@@ -64,18 +64,32 @@
         }
         load();
 
-        /* trucks.json file loading is not implemented yet
+        // trucks.json file loading is not implemented yet
 
-        const address2 = "../data/trucks.json";
+        const address2 = "/api/trucks";
+
         async function loadWarehouseData() {
-            const response = await fetch(address);
+            const response = await fetch(address2);
             const list = await response.json();
+            const tbody = document.getElementById("shelves-table-body");
             const nav = document.getElementById("warehouse-nav");
+
+            document.querySelectorAll("li").forEach(li => {
+                li.addEventListener("click", () => {
+                    const trucksData = list.find(item => item.licenseplate === li.textContent);
+                    const shelfDetails = document.getElementById("shelf-details");
+                    shelfDetails.innerHTML = `
+                    <h2>${li.textContent} Truck Details</h2>
+                    <p> ${trucksData.make} ${trucksData.model}</p>
+                    
+                    `;
+                });
+            });
             
         }
         loadWarehouseData();
         
-        */
+        
 
         
     </script>
