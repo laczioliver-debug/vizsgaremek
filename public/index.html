@@ -4,19 +4,104 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Warehouse</title>
+
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .page-layout {
+            display: grid;
+            grid-template-columns: 200px minmax(0, 1fr) 260px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        nav {
+            min-width: 0;
+        }
+
+        .warehouse-content {
+            min-width: 0;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            cursor: pointer;
+            padding: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        li:hover {
+            background-color: #f0f0f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        td:hover {
+            background-color: #f0f0f0;
+        }
+
+        #shelf-details {
+            margin-top: 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        #shelf-details:empty {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .page-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+
 </head>
 <body>
     <h1>Warehouse</h1>
-    <nav id="warehouse-nav">
-        <ul id="warehouse-list">
-        </ul>
-    </nav>
-    <section>
-        <table>
-            <tbody id="shelves-table-body"></tbody>
-        </table>
-    </section>
-    <div id="shelf-details"></div>
+    <div class="page-layout">
+        <nav id="warehouse-nav">
+            <ul id="warehouse-list">
+            </ul>
+        </nav>
+        <main class="warehouse-content">
+            <section>
+                <table>
+                    <tbody id="shelves-table-body"></tbody>
+                </table>
+            </section>
+        </main>
+        <div id="shelf-details"></div>
+    </div>
+
+
     <script>
         const address = "/api/shelves";
 
@@ -76,6 +161,8 @@
                 li.textContent = item.licenseplate;
                 ul.appendChild(li);
             }
+
+            
 
 
             document.querySelectorAll("#warehouse-list li").forEach(li => {
