@@ -15,6 +15,19 @@ app.get("/api/trucks", (req, res) => {
   res.json(require("./data/trucks.json"));
 });
 
+app.get("/api/packages", (req, res) => {
+  res.json(require("./data/packages.json"));
+});
+
+app.get("/api/warehouse-data", (req, res) => {
+  res.json({
+    shelves: require("./data/shelves.json"),
+    trucks: require("./data/trucks.json"),
+    packages: require("./data/packages.json"),
+  });
+});
+
+
 app.listen(3000, () => {
   console.log("Running: http://localhost:3000");
 });

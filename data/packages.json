@@ -1,0 +1,21 @@
+[
+    {"id":1, "shelf":"A-01", "licenseplate":"ABC123"},
+    {"id":2, "shelf":"A-02", "licenseplate":"XYZ789"},
+    {"id":3, "shelf":"A-03", "licenseplate":"LMN456"},
+    {"id":4, "shelf":"A-04", "licenseplate":"OPQ789"},
+    {"id":5, "shelf":"A-05", "licenseplate":"DEF456"},
+    {"id":6, "shelf":"B-01", "licenseplate":"GHI789"},
+    {"id":7, "shelf":"B-02", "licenseplate":"JKL012"},
+    {"id":8, "shelf":"B-03", "licenseplate":"MNO345"},
+    {"id":9, "shelf":"B-04", "licenseplate":"PQR678"},
+    {"id":10, "shelf":"B-05", "licenseplate":"STU901"},
+    {"id":11, "shelf":"C-01", "licenseplate":"ABC123"},
+    {"id":12, "shelf":"C-02", "licenseplate":"XYZ789"},
+    {"id":13, "shelf":"C-03", "licenseplate":"LMN456"},
+    {"id":14, "shelf":"C-04", "licenseplate":"OPQ789"},
+    {"id":15, "shelf":"C-05", "licenseplate":"DEF456"},
+    {"id":16, "shelf":"D-01", "licenseplate":"GHI789"},
+    {"id":17, "shelf":"D-02", "licenseplate":"JKL012"},
+    {"id":18, "shelf":"D-03", "licenseplate":"MNO345"},
+    {"id":19, "shelf":"D-04", "licenseplate":"PQR678"}
+]

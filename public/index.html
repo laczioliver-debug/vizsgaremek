@@ -65,6 +65,11 @@
             background-color: #f0f0f0;
         }
 
+        td.truck-linked-shelf {
+            background-color: #fff3cd;
+            font-weight: bold;
+        }
+
         #shelf-details {
             margin-top: 0;
             padding: 10px;
@@ -103,11 +108,7 @@
 
 
     <script>
-        const address = "/api/shelves";
-
-        async function load() {
-            const response = await fetch(address);
-            const list = await response.json();
+        function loadShelves(list) {
             const tbody = document.getElementById("shelves-table-body");
 
             let currentLetter = "";
@@ -124,10 +125,11 @@
 
                 const shelf = document.createElement("td");
                 shelf.textContent = item.shelf;
+                shelf.dataset.shelf = item.shelf;
                 row.appendChild(shelf);
             }
 
-            document.querySelectorAll("td").forEach(td => {
+            document.querySelectorAll("#shelves-table-body td").forEach(td => {
                 td.addEventListener("click", () => {
                     const shelfProducts = list.find(item => item.shelf === td.textContent).products;
                     const shelfQuantity = list.find(item => item.shelf === td.textContent).quantity;
@@ -140,49 +142,42 @@
 
                 });
             });
-
-
-           
         }
-        load();
 
-        // trucks.json file loading is not implemented yet
-
-        const address2 = "/api/trucks";
-
-        async function loadWarehouseData() {
-            const response = await fetch(address2);
-            const list = await response.json();
-            const tbody = document.getElementById("shelves-table-body");
-            const nav = document.getElementById("warehouse-nav");
+        function loadTrucks(list, packages) {
             const ul = document.getElementById("warehouse-list");
             for (const item of list) {
                 const li = document.createElement("li");
                 li.textContent = item.licenseplate;
                 ul.appendChild(li);
-            }
 
-            
-
-
-            document.querySelectorAll("#warehouse-list li").forEach(li => {
                 li.addEventListener("click", () => {
-                    const trucksData = list.find(item => item.licenseplate === li.textContent);
+                    const truckShelves = new Set(
+                        packages
+                            .filter(packageData => packageData.licenseplate === item.licenseplate)
+                            .map(packageData => packageData.shelf)
+                    );
+                    document.querySelectorAll("#shelves-table-body td").forEach(td => {
+                        td.classList.toggle("truck-linked-shelf", truckShelves.has(td.dataset.shelf));
+                    });
+
                     const shelfDetails = document.getElementById("shelf-details");
                     shelfDetails.innerHTML = `
-                    <h2>${li.textContent} Truck Details</h2>
-                    <p> ${trucksData.make} ${trucksData.model}</p>
-                    `;  
+                    <h2>${item.licenseplate} Truck Details</h2>
+                    <p> ${item.make} ${item.model}</p>
+                    `;
                 });
-                
-            });
-            
+            }
         }
-        loadWarehouseData();
-        
-        
 
-        
+        async function loadWarehouseData() {
+            const response = await fetch("/api/warehouse-data");
+            const { shelves, trucks, packages } = await response.json();
+            loadShelves(shelves);
+            loadTrucks(trucks, packages);
+        }
+
+        loadWarehouseData();    
     </script>
 </body>
 </html>
